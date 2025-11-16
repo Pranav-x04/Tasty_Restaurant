@@ -1,0 +1,99 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- For sm,xs -->
+  <mat-sidenav #sidenav class="mobile-sidenav" fxShow.lt-md>
+    <ul>
+      <li><a matButton routerLink="/" routerLinkActive="active-link">Home</a></li>
+      <!-- <li><a mat-button routerLink="/dash" routerLinkActive="active-link" (click)="closeSidenav()">DashBoard</a></li> -->
+      <li *ngIf="isLoggedIn && userRole !== 'admin'"><a matButton routerLink="/tableReservations"
+          routerLinkActive="active">Reservations</a></li>
+      <li><a mat-button routerLink="/menu" routerLinkActive="active-link" (click)="closeSidenav()">{{menuLabel}}</a>
+      </li>
+      <li><a mat-button routerLink="/ingredients" routerLinkActive="active-link"
+          (click)="closeSidenav()">Ingredients</a></li>
+      <li><a mat-button routerLink="/about" routerLinkActive="active-link" (click)="closeSidenav()">About Us</a></li>
+      <li *ngIf="!isLoggedIn"><a matButton routerLink="/login" routerLinkActive="active-link">Login</a></li>
+      <li *ngIf="!isLoggedIn"><a mat-button routerLink="/signup" routerLinkActive="active-link">SignUp</a></li>
+      <li *ngIf="isLoggedIn" [matMenuTriggerFor]="mobileProfileMenu">
+        <button mat-raised-button color="accent" class="menu-btn">
+          <mat-icon>account_circle</mat-icon> Profile
+        </button>
+      </li>
+
+      <mat-menu #mobileProfileMenu="matMenu">
+        <button mat-menu-item routerLink="/settings" (click)="closeSidenav()">
+          <mat-icon>settings</mat-icon>
+          <span>Settings</span>
+        </button>
+
+        <button mat-menu-item (click)="closeSidenav(); openLogoutDialog()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+
+      </mat-menu>
+
+      <li *ngIf="!isLoggedIn">
+        <button mat-raised-button color="accent" class="menu-btn" routerLink="/login" (click)="closeSidenav()">
+          <mat-icon>account_circle</mat-icon> Profile
+        </button>
+      </li>
+
+    </ul>
+  </mat-sidenav>
+
+  <!-- Main -->
+  <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="space-between center">
+
+    <!--Logo-->
+    <div fxLayout="row" fxLayoutAlign="start center">
+      <a routerLink="/" class="logo">Tasty</a>
+    </div>
+
+    <div class="md-menu" fxLayout="row" fxLayoutAlign="end center">
+      <div fxLayout="row" fxLayoutGap="16px" fxHide.lt-md>
+        <a matButton routerLink="/dashboard" routerLinkActive="active-link">Home</a>
+
+        <a *ngIf="isLoggedIn && userRole !== 'admin'" mat-button routerLink="/tableReservations"
+          routerLinkActive="active-link">Reservations</a>
+        <a mat-button routerLink="/menu" routerLinkActive="active-link">{{menuLabel}}</a>
+        <a mat-button routerLink="/ingredients" routerLinkActive="active-link">Ingredients</a>
+        <a mat-button routerLink="/about" routerLinkActive="active-link"> About Us </a>
+        <a *ngIf="!isLoggedIn" matButton routerLink="/login" routerLinkActive="active-link">Login</a>
+        <a *ngIf="!isLoggedIn" mat-button routerLink="/signup" routerLinkActive="active-link">SignUp</a>
+    
+        <ng-container *ngIf="isLoggedIn">
+          
+          <button mat-raised-button color="accent" [matMenuTriggerFor]="profileMenu" class="menu-btn">
+            <mat-icon>account_circle</mat-icon> Profile
+          </button>
+
+          <mat-menu #profileMenu="matMenu">
+
+            <button *ngIf="userRole === 'admin'" mat-menu-item routerLink="/manage-coupons">
+              <mat-icon>local_offer</mat-icon>
+              <span>Manage Coupons</span>
+            </button>
+
+            <button mat-menu-item routerLink="/settings">
+              <mat-icon>settings</mat-icon>
+              <span>Settings</span>
+            </button>
+
+            <button mat-menu-item (click)="openLogoutDialog()">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </mat-menu>
+        </ng-container>
+
+      </div>
+
+      <!-- icon:hamburger for sm,xs-->
+      <button mat-icon-button fxShow.lt-md (click)="openSidenav()" fxHide.gt-sm>
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+
+  </mat-toolbar>
+</mat-sidenav-container>

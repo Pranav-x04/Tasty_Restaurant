@@ -1,0 +1,89 @@
+/* Wrapper & Card */
+.table-wrapper {
+  padding: 24px;
+  background: #fff;
+ 
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  font-family: 'Inter', sans-serif;
+}
+
+.table-title {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #111;
+  font-size: 1.5rem;
+}
+
+/* Table Body */
+.table-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Row */
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0c987;
+  background: linear-gradient(90deg, #fff3e0, #fff8f1); /* subtle, minimal */
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.table-row:hover {
+  background: linear-gradient(90deg, #ffe6cc, #fff3e0);
+  transform: translateY(-2px);       /* subtle lift effect */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Header Row */
+.table-header {
+  font-weight: 600;
+  background: #ffa726; /* warm, vibrant */
+  border-bottom: 3px solid #000000;
+  text-transform: uppercase;
+  color: #fff; /* white for contrast */
+}
+/* Cell */
+.cell {
+  flex: 1;
+  padding: 0 8px;
+  font-size: 0.95rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+/* Actions */
+.cell.actions {
+  flex: 0 0 100px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Buttons */
+.cell.actions button {
+  transition: transform 0.2s ease;
+}
+.cell.actions button:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+  .cell {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cell.actions {
+    justify-content: flex-start;
+  }
+}

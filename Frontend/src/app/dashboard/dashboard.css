@@ -1,0 +1,346 @@
+.dashboard-wrapper 
+{
+  font-family: 'Segoe UI', sans-serif;
+  padding: 60px 40px;
+}
+
+.welcome-section 
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  
+}
+.reserve-btn
+{
+  background-color: white !important;
+  color: #ff6f00 !important;
+  border: 2px solid #ff6f00 !important;
+}
+.text-content 
+{
+  max-width: 780px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.text-content h1 
+{
+  margin: 0;
+  font-size: 68px;
+  color: #2e2e2e;
+  font-weight: 600;
+}
+
+.highlight 
+{
+  font-weight: 800;
+  font-size: 52px;
+  color: #212121;
+  line-height: 1.4;
+}
+
+.actions 
+{
+  margin-top: 24px;
+}
+
+.actions button 
+{
+  /* margin-right: 16px; */
+  font-size: 18px;
+  padding: 20px 38px ;
+  padding: 25px;
+  border-radius: 30px;
+  font-weight: 900px;
+  text-transform: capitalize;
+  border-width: 0;
+  transition: all 0.2s ease;
+  background-color: #ff6f00;
+  color: white;
+}
+
+.actions button:hover 
+{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.268);
+}
+
+.image-content 
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-content img 
+{
+  max-width: 650px;
+  width: 100%;
+  height: auto;
+}  
+
+.popular-dishes 
+{
+  margin-top: 60px;
+  background-color: #ffeccf;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.popular-dishes h2 
+{
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #3e2c20;
+}
+
+.dishes-container 
+{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  width: 100%;
+}
+
+.dish-card 
+{
+  width: 270px;
+  padding: 20px 16px;
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background: #fff;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: slideFadeIn 0.8s ease-out;
+
+}
+
+.dish-card:hover 
+{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.dish-card img 
+{
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  margin: 0 auto 18px;
+}
+
+.dish-card h3 
+{
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.dish-card p 
+{
+  font-size: 14px;
+  color: #666;
+  margin: 4px 0;
+}
+
+.stars 
+{
+  font-size: 14px;
+  margin-top: 6px;
+  color: #ff9800;
+}
+
+.stars span 
+{
+  color: #555;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.dish-card mat-card-actions 
+{
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+.card-btn button{
+  background-color: #ff6f00;
+  color: white;
+  border-radius: 25px;
+  padding: 8px;
+  width: 110px;
+  border: none;
+}
+
+
+
+/* SM Screens */
+@media (max-width: 599px) {
+  .text-content {
+    align-items: center;
+    text-align: center;
+    margin-left: 0;
+    padding: 0 16px;
+  }
+
+  .text-content h1 {
+    font-size: 32px;
+  }
+
+  .highlight {
+    font-size: 28px;
+  }
+
+  .actions button {
+    font-size: 14px;
+    padding: 10px 20px;
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  .image-content img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+@media (min-width:600px) and (max-width:959px)
+{
+  .text-content h1 
+  {
+    font-size: 40px;
+  }
+
+  .actions button 
+  {
+    font-size: 16px;
+    padding: 12px 32px;
+    padding: 25px;
+    border-radius: 24px;
+  }
+
+  .text-content {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+    padding: 0 16px;
+  }
+
+  .popular-dishes {
+    padding: 60px 20px;
+    border-radius: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .footer {
+    padding: 30px 20px;
+    font-size: 14px;
+    background: #212121;
+    color: white;
+    text-align: center;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+  }
+}
+
+
+/* MD Screens */
+@media (min-width: 960px) and (max-width: 1279px) 
+{
+  .text-content h1 
+  {
+    font-size: 40px;
+  }
+
+  .highlight
+  {
+    font-size: 35px;
+  }
+  .actions{
+    justify-content: center;
+  }
+
+  .actions button 
+  {
+    padding: 16px 28px;
+    padding: 35px !important;
+  }
+  
+  .welcome-section {
+    justify-content: center !important;
+    text-align: center;
+  }
+  .image-content {
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    width: 100%;
+  }
+}
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-section {
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-content img {
+  animation: zoomIn 1s ease-out;
+}
+
+.actions button:hover, 
+.card-btn button:hover {
+  animation: bounce 0.4s ease;
+}
+
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

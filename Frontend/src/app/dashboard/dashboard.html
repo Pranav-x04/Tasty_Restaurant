@@ -1,0 +1,68 @@
+<div class="hero-sec">
+  <div class="dashboard-wrapper">
+    <section class="welcome-section"  fxLayout.xs="column" fxLayout.sm="row" fxLayout.sm="center center" fxLayout.md="row"
+    fxLayoutAlign="center center" fxLayoutAlign.xs="center center" fxLayoutAlign.sm="center center" fxLayoutAlign.md="center center">
+
+      <div class="text-content"   fxFlex.md="45">
+        <h1>Welcome to</h1>
+        <h1 class="highlight">Tasty Restaurant & Enjoy Delicious Food</h1>
+
+        <div class="actions" fxLayout="row" fxLayoutGap="22px" fxLayoutAlign.xs="center center" fxLayoutAlign.sm="center center">
+          <button class="reserve-btn" mat-stroked-button color="primary" (click)="reserveTable()">Reserve Table</button>
+          <button mat-stroked-button color="accent" routerLink="/menu">Order Online</button>
+        </div>
+      </div>
+
+      <div class="image-content" fxFlex fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45">
+        <img src="/other/image1.png" alt="sample img">
+      </div>
+
+    </section>
+  </div> 
+</div>
+
+<!-- Popular dishes -->
+<section class="popular-dishes">
+  <h2>Our Popular Dishes</h2>
+  <div class="dishes-container" fxLayout="row wrap" fxLayoutAlign="center center" >
+  <!-- c1 -->
+    <mat-card class="dish-card" fxFlex="0 1 270px" fxFlex.xs="100%">
+      <img mat-card-image src="https://img.freepik.com/premium-photo/chicken-fillet-with-salad-healthy-food-keto-diet-diet-lunch-concept-top-view-white-background_94707-7205.jpg?ga=GA1.1.1187889066.1749823882&semt=ais_hybrid&w=740" alt="Grilled Fry Chicken" />
+      <mat-card-content>
+        <h3>Grilled Fry Chicken</h3>
+        <p>465 Cal &nbsp;&nbsp; 30g Protein</p>
+        <div class="stars">★★★★☆ <span>3.2K Reviews</span></div>
+      </mat-card-content>
+      <mat-card-actions class="card-btn">
+        <button mat-stroked-button >Order Now</button>
+      </mat-card-actions>
+    </mat-card>
+
+
+    <!-- c2 -->
+    <mat-card class="dish-card" fxFlex="0 1 270px" fxFlex.xs="100%">
+      <img mat-card-image src="https://img.freepik.com/premium-photo/close-up-salad-served-bowl-against-white-background_1048944-29491126.jpg?ga=GA1.1.1187889066.1749823882&semt=ais_hybrid&w=740" alt="Chicken Green Salad" />
+      <mat-card-content>
+        <h3>Chicken Green Salad</h3>
+        <p>500 Cal &nbsp;&nbsp; 30g Protein</p>
+        <div class="stars">★★★★★ <span>4K Reviews</span></div>
+      </mat-card-content>
+      <mat-card-actions class="card-btn">
+        <button mat-flat-button color="accent">Order Now</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <!-- c3 -->
+     <mat-card class="dish-card" fxFlex="0 1 270px" fxFlex.xs="100%">
+      <img mat-card-image src="https://img.freepik.com/free-photo/side-view-baked-chicken-with-cucumber-lemon-seasoning-bread-table_141793-4757.jpg?ga=GA1.1.1187889066.1749823882&semt=ais_hybrid&w=740" alt="Rice & Tandri Paneer" />
+      <mat-card-content>
+        <h3>Tandoori</h3>
+        <p>750 Cal &nbsp;&nbsp; 58g Protein</p>
+        <div class="stars">★★★★☆ <span>6.8K Reviews</span></div>
+      </mat-card-content>
+      <mat-card-actions class="card-btn">
+        <button mat-stroked-button color="accent">Order Now</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</section>

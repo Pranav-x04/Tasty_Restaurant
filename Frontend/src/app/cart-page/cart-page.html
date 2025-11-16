@@ -1,0 +1,41 @@
+<div class="cart-drawer" [class.open]="isCartOpen">
+  <!-- Header -->
+  <div class="cart-header">
+    <h2>My Cart</h2>
+    <button mat-icon-button (click)="closeCart()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <ng-container *ngIf="cartItems.length; else emptyCart">
+    <!-- Items -->
+    <div class="cart-items-container">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div>
+          <h4>{{ item.name }}</h4>
+          <p>₹{{ item.price }} × {{ item.quantity }}</p>
+        </div>
+        <div class="cart-item" fxLayoutGap="10px">
+          <button mat-mini-fab (click)="increment(item)">+</button>
+          <button mat-mini-fab (click)="decrement(item)">-</button>
+          <button mat-mini-fab (click)="remove(item)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="cart-footer">
+      <h3>Total: ₹{{ total }}</h3>
+      <div class="cart-footer-actions">
+        <button class="checkout" (click)="checkout()">Checkout</button>
+        <button class="clear"(click)="clear()">Clear Cart</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCart>
+    <p class="empty">Your cart is empty</p>
+  </ng-template>
+</div>

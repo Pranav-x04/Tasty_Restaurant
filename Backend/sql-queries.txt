@@ -1,0 +1,26 @@
+-- ✅ CREATE TABLE Reservations
+CREATE TABLE Reservations (
+  reservationId INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  mobileNumber VARCHAR(20),
+  email VARCHAR(100),
+  totalMembers INT,
+  bookingDate DATE,
+  bookingTime TIME
+);
+
+-- 🔍 SELECT all Reservations
+SELECT * FROM Reservations;
+
+-- ➕ INSERT a new reservation
+INSERT INTO Reservations 
+(name, mobileNumber, email, totalMembers, bookingDate, bookingTime) 
+VALUES (?, ?, ?, ?, ?, ?);
+
+-- 🗑️ DELETE reservation by ID
+DELETE FROM Reservations WHERE reservationId = ?;
+
+-- 🔄 UPDATE reservation by ID
+UPDATE Reservations 
+SET name = ?, mobileNumber = ?, email = ?, totalMembers = ?, bookingDate = ?, bookingTime = ? 
+WHERE reservationId = ?;

@@ -1,0 +1,221 @@
+.about-wrapper {
+  padding: 3rem 2rem;
+  background-color: #fffaf0;
+}
+
+.hero {
+  padding-top: 20px;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.hero-heading {
+  margin-top: -20px;
+}
+
+.hero-subheading {
+  margin-top: -10px;
+}
+
+.hero-heading {
+  font-size: 60px;
+  color: #d4af37;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.hero-subheading {
+  font-size: 18px;
+  text-align: center;
+  color: #555;
+  max-width: 600px;
+  margin: auto;
+}
+
+
+
+.abtcontent h2 {
+  color: #333;
+  font-size: 45px;
+  margin-bottom: 1rem;
+}
+
+.abtcontent p {
+  font-size: 20px;
+  color: #444;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.food_image_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+.food-image {
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-main {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.about-values {
+  margin-top: 3rem;
+  width: 100%;
+  display: flex;
+  overflow: visible;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.value-card {
+  padding: 1rem;
+  background-color: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  min-width: 220px;
+}
+
+.value-card mat-card-title {
+  font-weight: bold;
+  color: #d4af37;
+  font-size: 20px;
+}
+
+.value-card mat-card-content {
+  font-size: 14px;
+  color: #333;
+  margin-top: 10px;
+}
+
+.card-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #d4af37;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 16px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  align-self: flex-end;
+  border: none;
+}
+
+.card-button:hover {
+  background-color: #b88e2f;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+/* XS Screens */
+@media  (max-width: 599px) {
+  .hero-heading {
+    font-size: 32px;
+  }
+
+  .hero-subheading {
+    font-size: 14px;
+  }
+  
+  .abtcontent 
+  {
+    max-width: 600px;
+    text-align: justify;
+  }
+  .abtcontent p
+  {
+    max-width: 100%;
+    text-align: justify;
+  }
+
+  .about-values {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .value-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width:600px) and (max-width:959px)
+{
+  .abtcontent p{
+    max-width: 100%;
+  } 
+
+}
+@media (min-width:960px)and (max-width:1279px)
+{
+  .hero{
+    padding-bottom: 60px;
+  }
+}
+@media (min-width:1280px) 
+{
+  .hero{
+    padding-bottom: 110px;
+  }
+  .about-main
+{ 
+  padding-bottom: 90px;
+}
+}
+/* Fade-in animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade-in animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-values .value-card {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.about-values .value-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.about-values .value-card:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.about-values .value-card:nth-child(3) {
+  animation-delay: 0.7s;
+}
+.about-values .value-card:nth-child(4) {
+  animation-delay: 0.9s;
+}

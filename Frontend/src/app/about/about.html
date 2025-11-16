@@ -1,0 +1,100 @@
+<section class="about-wrapper" fxLayout="column" fxLayoutAlign="start stretch">
+  <div class="hero" fxLayout="column" fxLayoutAlign="center center">
+    <h1 matTypography class="hero-heading">Welcome to Tasty Foods</h1>
+    <p class="hero-subheading">
+      Crafting irresistible flavors with passion, precision, and a sprinkle of magic.
+    </p>
+  </div>
+
+  <div class="about-main" fxLayout="row" fxLayout.xs="column"fxLayout.sm="column" fxLayout.md="row wrap" fxLayoutGap="40px" fxLayoutGap.gt-md="260" fxLayoutAlign="center start">
+    <div fxFlex.xs="100"  fxFlex.md="40" class="abtcontent">
+      <h2>Our Story</h2>
+      <p>
+        Since our humble beginnings, Lambda Foods has been on a mission to redefine culinary excellence.
+        Blending traditional flavors with modern techniques, our kitchen is where memories are made and taste buds are awakened.
+      </p>
+    </div>
+    <div fxFlex.xs="100" fxFlex.md="40" class="food_image_container">
+      <img
+        src="https://img.freepik.com/premium-photo/birds-eye-view-indian-desi-foods-variety-white-background-concept-indian-cuisine-food-photography-flat-lay-style-vibrant-colors-culinary-art_864588-258615.jpg"
+        alt="Delicious food"
+        class="food-image"
+      />
+    </div>
+  </div>
+
+  <div class="about-values" fxLayout="row" fxLayout.xs="column" fxLayout.sm="row wrap" fxLayout.md= "row" fxLayoutAlign="center start" fxLayoutAlign.xs="center center" fxLayoutAlign.gt-md="space-between none" >
+    <div fxLayout.xs="column" fxLayout.sm="row" fxLayoutAlign="center center" fxLayoutGap="20px" fxFlex.gt-md="50" fxLayoutAlign.gt-md="space-between none">
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Fresh Ingredients</mat-card-title>
+        <mat-card-content>
+          Passed down through generations, our recipes bring a touch of heritage to every plate.
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Authentic Recipes</mat-card-title>
+        <mat-card-content>
+          Passed down through generations, our recipes bring a touch of heritage to every plate.
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div fxLayout.xs="column" fxLayout.sm="row" fxLayoutAlign="center center" fxLayoutGap="20px" fxFlex.gt-md="50" fxLayoutAlign.gt-md="space-between none">
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Customer First</mat-card-title>
+        <mat-card-content>
+          Sustainability is at our core — from packaging to sourcing, we embrace green practices for a better tomorrow.
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Eco-Friendly Practices</mat-card-title>
+        <mat-card-content>
+          Sustainability is at our core — from packaging to sourcing, we embrace green practices for a better tomorrow.
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- section 2 -->
+
+ <div class="about-values" fxLayout="row" fxLayout.xs="column" fxLayout.sm="row wrap" fxLayout.md= "row" fxLayoutAlign="center start" fxLayoutAlign.xs="center center" fxLayoutAlign.gt-md="space-between none" >
+    <div fxLayout.xs="column" fxLayout.sm="row" fxLayoutAlign="center center" fxLayoutGap="20px" fxFlex.gt-md="50" fxLayoutAlign.gt-md="space-between none">
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Global Flavors</mat-card-title>
+        <mat-card-content>
+          We explore international cuisines and blend them into our unique dishes.
+        </mat-card-content>
+       <button class="card-button" (click)="readMoreGlobalFlavors()">Read More</button>
+      </mat-card>
+
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Skilled Chefs</mat-card-title>
+        <mat-card-content>
+           Our team of passionate chefs brings years of experience and creativity.       
+        </mat-card-content>
+      <button class="card-button" (click)="readMoreSkilledChefs()">Read More</button>
+      </mat-card>
+    </div>
+
+    <div fxLayout.xs="column" fxLayout.sm="row" fxLayoutAlign="center center" fxLayoutGap="20px" fxFlex.gt-md="50" fxLayoutAlign.gt-md="space-between none">
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Fast Service</mat-card-title>
+        <mat-card-content>
+          We value your time — experience quick and quality service every visit.
+        </mat-card-content>
+        <button class="card-button" (click)="readMoreFastService()">Read More</button>
+      </mat-card>
+
+      <mat-card fxFlex.xs="100" fxFlex.sm="50" fxFlex.md="45" class="value-card" matElevation="4">
+        <mat-card-title>Community Focused</mat-card-title>
+        <mat-card-content>
+          Giving back to our local community is part of our mission and values.
+        </mat-card-content>
+        <button class="card-button" (click)="readMoreCommunityFocused()">Read More</button>
+      </mat-card>
+    </div>
+  </div>  
+  
+</section>

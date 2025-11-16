@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>{{ data?.editing ? 'Edit Coupon' : 'Create Coupon' }}</h2>
+
+<mat-dialog-content>
+  
+  <form [formGroup]="couponForm">
+
+    <!-- Coupon Code -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Coupon Code</mat-label>
+      <input matInput formControlName="code" placeholder="SAVE20" />
+      <mat-error *ngIf="couponForm.get('code')?.hasError('required')">
+        Coupon code is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Discount -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Discount %</mat-label>
+      <input matInput type="number" formControlName="discount_percent" placeholder="10" />
+      <mat-error *ngIf="couponForm.get('discount_percent')?.hasError('required')">
+        Discount is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Expiry Date -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Expiry Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="expiry_date" />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()">
+    {{ data?.editing ? 'Update Coupon' : 'Create Coupon' }}
+  </button>
+</mat-dialog-actions>

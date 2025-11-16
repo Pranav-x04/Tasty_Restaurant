@@ -1,0 +1,101 @@
+<div fxLayout.lt-md="column" fxLayout="row" fxFlexFill class="auth-page">
+  <!-- Left image -->
+  <div fxFlex.lt-md="100" fxFlex="50" class="auth-img">
+    <img src="https://images.unsplash.com/photo-1651440204227-a9a5b9d19712?w=900&auto=format&fit=crop&q=60"
+      alt="Signup" />
+  </div>
+
+  <!-- Right form -->
+  <div fxFlex.lt-md="100" fxFlex="50" class="auth-form" fxLayout="row" fxLayoutAlign="center center">
+    <mat-card class="login-card" fxFlex="70">
+      <h1 class="title">Create Account</h1>
+      <p class="subtitle">Join us and get started today!</p>
+
+      <form #signupForm="ngForm" (ngSubmit)="onSignUp(signupForm)" fxLayout="column" fxLayoutGap="20px" novalidate>
+        <!-- Name fields in two columns -->
+        <div fxLayout="row" fxLayoutGap="10px">
+          <mat-form-field appearance="outline" fxFlex>
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-label>First Name</mat-label>
+            <input matInput name="fname" [(ngModel)]="signup.fname" required minlength="3" pattern="^[a-zA-Z ]+$"
+              #fname="ngModel" />
+            <mat-error *ngIf="fname.errors?.['required'] && (fname.touched || signupForm.submitted)">First name is
+              required</mat-error>
+            <mat-error *ngIf="fname.errors?.['minlength'] && (fname.touched || signupForm.submitted)">Minimum 3
+              characters</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" fxFlex>
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-label>Last Name</mat-label>
+            <input matInput name="lname" [(ngModel)]="signup.lname" required pattern="^[a-zA-Z ]+$" #lname="ngModel" />
+            <mat-error *ngIf="lname.errors?.['required'] && (lname.touched || signupForm.submitted)">Last name is
+              required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Mobile with Country Code -->
+        <div fxLayout="row" fxLayoutGap="10px">
+          <!-- Country Code Dropdown -->
+          <mat-form-field appearance="outline" fxFlex="30">
+            <mat-label>Code</mat-label>
+            <mat-select name="country_code" [(ngModel)]="signup.country_code" required>
+              <mat-option *ngFor="let c of countries" [value]="'+' + c.dialCode">
+                {{ c.name }} (+{{ c.dialCode }})
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Mobile Number Input -->
+          <mat-form-field appearance="outline" fxFlex="70">
+            <mat-icon matPrefix>phone</mat-icon>
+            <mat-label>Mobile</mat-label>
+            <input matInput name="mobile" [(ngModel)]="signup.mobile" required pattern="^[0-9]{8,12}$"
+              #mobile="ngModel" />
+            <mat-error *ngIf="mobile.errors?.['required'] && (mobile.touched || signupForm.submitted)">
+              Mobile number is required
+            </mat-error>
+            <mat-error *ngIf="mobile.errors?.['pattern'] && (mobile.touched || signupForm.submitted)">
+              Must be 8-12 digits
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-icon matPrefix>mail</mat-icon>
+          <mat-label>Email</mat-label>
+          <input matInput name="email" type="email" [(ngModel)]="signup.email" required
+            pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" minlength="5" #email="ngModel" />
+          <mat-error *ngIf="email.errors?.['required'] && (email.touched || signupForm.submitted)">Email is
+            required</mat-error>
+          <mat-error *ngIf="email.errors?.['pattern'] && (email.touched || signupForm.submitted)">Enter a valid
+            email</mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-icon matPrefix>lock</mat-icon>
+          <mat-label>Password</mat-label>
+          <input matInput name="password" type="password" [(ngModel)]="signup.password" required minlength="6"
+            #password="ngModel" />
+          <mat-error *ngIf="password.errors?.['required'] && (password.touched || signupForm.submitted)">Password is
+            required</mat-error>
+          <mat-error *ngIf="password.errors?.['minlength'] && (password.touched || signupForm.submitted)">Minimum 6
+            characters</mat-error>
+        </mat-form-field>
+
+        <!-- Signup Button -->
+        <button mat-raised-button color="primary" class="login-btn" type="submit">
+          Sign Up
+        </button>
+
+        <p class="footer-text">
+          Already have an account? <a routerLink="/login">Login</a>
+        </p>
+      </form>
+    </mat-card>
+  </div>
+</div>

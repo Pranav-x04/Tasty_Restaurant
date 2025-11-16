@@ -1,0 +1,63 @@
+<div fxLayout.lt-md="column" fxLayout="row" fxFlexFill class="auth-page">
+  <!-- Left image -->
+  <div fxFlex.lt-md="100" fxFlex="50" class="auth-img">
+    <img src="https://images.unsplash.com/photo-1651440204227-a9a5b9d19712?w=900&auto=format&fit=crop&q=60"
+      alt="Restaurant Login" />
+  </div>
+
+  <!-- Right form -->
+  <div fxFlex.lt-md="100" fxFlex="50" class="auth-form" fxLayout="column" fxLayoutAlign="center center"
+    fxLayoutGap="20px" style="min-height: 100vh; margin-bottom: 200px;">
+    <mat-card class="login-card" fxFlex.lt-md="90" fxFlex="70">
+      <h1 class="title">Welcome Back ✨</h1>
+      <p class="subtitle">Log in to continue your journey</p>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" fxLayout="column" fxLayoutGap="20px" novalidate>
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-icon matPrefix>mail</mat-icon>
+          <mat-label>Email Address</mat-label>
+          <input matInput name="email" type="email" [(ngModel)]="login.email" required
+            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" minlength="5" #email="ngModel" />
+          <mat-error *ngIf="email.errors?.['required'] && (email.touched || loginForm.submitted)">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="email.errors?.['pattern'] && (email.touched || loginForm.submitted)">
+            Enter a valid email
+          </mat-error>
+          <mat-error *ngIf="email.errors?.['minlength'] && (email.touched || loginForm.submitted)">
+            Email must be at least 5 characters
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+
+          <mat-icon matPrefix>lock</mat-icon>
+          
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" name="password" [(ngModel)]="login.password" required minlength="6" #password="ngModel"/>
+          <button mat-icon-button matSuffix tabindex="-1" type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+
+          <mat-error *ngIf="password.errors?.['required'] && (password.touched || loginForm.submitted)">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="password.errors?.['minlength'] && (password.touched || loginForm.submitted)">
+            Minimum 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Login button -->
+        <button mat-raised-button class="login-btn" type="submit">
+          Login
+        </button>
+
+        <p class="footer-text">
+          Don't have an account? <a routerLink="/signup">Sign up</a>
+        </p>
+      </form>
+    </mat-card>
+  </div>
+</div>

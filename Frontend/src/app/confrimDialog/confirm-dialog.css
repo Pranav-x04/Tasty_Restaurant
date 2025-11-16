@@ -1,0 +1,23 @@
+mat-dialog-actions button:last-child {
+   background-color: #FF2E2E;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+mat-dialog-actions button:last-child:hover {
+  background-color: white;
+  color: #FF2E2E;
+  border: 1px solid #FF2E2E;
+}
+
+mat-dialog-actions button:first-child {
+  background-color: white;
+  color: #FF2E2E;
+  border: 1px solid #FF2E2E;
+  transition: all 0.3s ease;
+}
+
+mat-dialog-actions button:first-child:hover {
+  background-color: #FF2E2E;
+  color: white;
+}

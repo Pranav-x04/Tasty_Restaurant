@@ -1,0 +1,14 @@
+<app-navbar></app-navbar>
+<div class="main-content">
+  <ng-http-loader *ngIf="loader.loading$ | async"
+    [backdrop]="true"
+    [backgroundColor]="'rgba(0, 0, 0, 0.7)'"
+    [debounceDelay]="0"
+    [minDuration]="200"
+    style="z-index: 9999; --sk-size: 60px; --sk-color: white;">
+  </ng-http-loader>
+  <router-outlet></router-outlet>
+</div>
+<!-- <footer class="footer">
+  <p>&copy; 2025 Tastywala. All rights reserved.</p>
+</footer> -->

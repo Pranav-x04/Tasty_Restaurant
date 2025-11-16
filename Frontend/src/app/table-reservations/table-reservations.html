@@ -1,0 +1,32 @@
+<mat-card class="table-wrapper">
+  <h2 class="table-title">📋 Table Reservations</h2>
+
+  <div class="table-body">
+    <div class="table-row table-header" fxLayout="row">
+      <div class="cell" fxFlex>ID</div>
+      <div class="cell" fxFlex>Name</div>
+      <div class="cell" fxFlex>Mobile</div>
+      <div class="cell" fxFlex>Email</div>
+      <div class="cell" fxFlex>Members</div>
+      <div class="cell" fxFlex>Date</div>
+      <div class="cell" fxFlex>Actions</div>
+    </div>
+
+    <div class="table-row" *ngFor="let element of dataSource" fxLayout="row">
+      <div class="cell" fxFlex>{{element.reservationId}}</div>
+      <div class="cell" fxFlex>{{element.name}}</div>
+      <div class="cell" fxFlex>{{element.mobileNumber}}</div>
+      <div class="cell" fxFlex>{{element.email}}</div>
+      <div class="cell" fxFlex>{{element.totalMembers}}</div>
+      <div class="cell" fxFlex>{{element.bookingDate | date:'dd MMM yy'}}</div>
+      <div class="cell actions" fxFlex>
+        <button mat-icon-button color="primary" matTooltip="Edit" (click)="openEditDialog(element)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" matTooltip="Delete" (click)="openDeleteDialog(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</mat-card>

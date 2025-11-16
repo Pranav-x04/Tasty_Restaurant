@@ -1,0 +1,50 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.main-content {
+  flex: 1;
+  overflow: hidden;   /* stop page-level scrolling */
+  margin-top: 64px;   /* keep space for navbar */
+}
+
+app-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+  color: white;
+  background-color: #000000; /* match your theme */
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+.loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.7); /* soft white blur */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}

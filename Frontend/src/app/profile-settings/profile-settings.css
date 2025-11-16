@@ -1,0 +1,128 @@
+.settings-card {
+  max-width: 600px;
+  margin: 50px auto;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  overflow: hidden;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+   background: linear-gradient(135deg, #ff6f00 0%, #ff9100 50%, #ffbb46 100%);
+  color: #fff;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  margin-bottom: 10px;
+}
+
+.profile-icon {
+  font-size: 80px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.profile-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.profile-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.settings-form {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.name-fields {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-field {
+  flex: 1;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.address-fields {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.second-row {
+  margin-top: -18px; /* Pulls the second row up slightly */
+}
+
+.btn {
+  padding: 12px 24px;
+  color: white;
+  background: linear-gradient(135deg, #ff6f00, #ff9100);
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #e65c00, #ff6f00);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+
+@media (max-width: 599px) {
+  .settings-card {
+    margin: 20px;
+    border-radius: 12px;
+  }
+
+  .settings-form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .name-fields {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+
+  .button-container {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px 20px;
+  }
+}

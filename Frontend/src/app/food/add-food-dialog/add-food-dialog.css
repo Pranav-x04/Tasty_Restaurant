@@ -1,0 +1,120 @@
+.dialog-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ff7f24;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.dialog-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.food-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fafafa;
+}
+
+.image-preview {
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdfdfd;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.image-preview:hover {
+  border-color: #ff7f24;
+  transform: scale(1.02);
+}
+
+.image-preview img {
+  max-height: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.fields-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 20px;
+}
+
+.fields-section mat-form-field {
+  width: 100%;
+}
+
+.radio-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Space between Veg and Non-Veg */
+}
+
+.radio-group mat-radio-button {
+  margin: 0; /* Remove default margin */
+}
+
+.dialog-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+button[mat-raised-button] {
+  background: linear-gradient(135deg, #ff7f24, #ff9b4f);
+  color: white;
+  padding: 8px 24px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button[mat-raised-button]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 127, 36, 0.4);
+}
+
+button[mat-stroked-button] {
+  border: 1px solid #ff7f24;
+  color: #ff7f24;
+  border-radius: 8px;
+  padding: 8px 24px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+button[mat-stroked-button]:hover {
+  background-color: rgba(255, 127, 36, 0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .fields-section {
+    grid-template-columns: 1fr;
+  }
+}

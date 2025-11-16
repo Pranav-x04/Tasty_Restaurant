@@ -1,0 +1,144 @@
+<div fxLayout="column" class="menu-wrapper">
+
+  <!-- HEADER SECTION (Fixed) -->
+  <div fxFlex="none" class="menu-header" fxLayout="column" fxLayoutGap="16px">
+
+    <!-- FILTER BAR -->
+    <div fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="20px" class="fancy-filter-bar">
+      <!-- Category Tags -->
+      <div class="category-tags">
+        <span class="category-tag" *ngFor="let cat of ['All', 'Starters', 'Main Course', 'Desserts']"
+          [class.active]="selectedSubCategory === cat || (cat === 'All' && selectedSubCategory === '')"
+          (click)="selectedSubCategory = (cat === 'All') ? '' : cat; currentPage = 1; getMenuQuery();">
+          {{ cat }}
+        </span>
+      </div>
+
+      <!-- Search -->
+      <div class="custom-search-bar" fxFlex.xs="100%" fxFlex.sm="100%">
+        <mat-icon>search</mat-icon>
+        <input type="text" placeholder="Search dishes..." [(ngModel)]="searchTerm" (ngModelChange)="getMenuQuery()" />
+      </div>
+
+      <!-- Sort -->
+      <div class="sort-select">
+        <label for="sort">Sort by:</label>
+        <select id="sort" [(ngModel)]="sortOrder" (change)="getMenuQuery()">
+          <option value="">None</option>
+          <option value="asc">Price: Low → High</option>
+          <option value="desc">Price: High → Low</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOGGLE + ADD FOOD -->
+  <div class="toggle-wrapper" fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="12px">
+    <mat-button-toggle-group name="menuToggle" [value]="selectedType" (change)="onCategoryChange($event.value)">
+      <mat-button-toggle value="Veg">
+        <mat-icon>eco</mat-icon> Veg
+      </mat-button-toggle>
+      <mat-button-toggle value="Non-Veg">
+        <mat-icon>restaurant</mat-icon> Non Veg
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <button *ngIf="isAdmin" mat-fab color="primary" class="add-food-btn" (click)="openAddFoodDialog()">
+      <span class="btn-label">+</span>
+    </button>
+
+    <button *ngIf="!isAdmin && isCustomer" mat-fab class="add-food-btn" (click)="cartPage.openCart()">
+    <mat-icon>shopping_cart</mat-icon>
+    </button>
+  </div>
+
+  
+  <!-- BODY SECTION (Only Scrollable) -->
+  <div fxFlex class="menu-body" [ngStyle]="menuBodyHeightStyle()">
+    <div class="inner-padding">
+
+      <!-- VEG DISHES -->
+      <div *ngIf="selectedType === 'Veg'" class="dishes-container" fxLayout="row" fxLayoutAlign="center start"
+        fxLayoutGap="20px" fxLayoutWrap>
+        <mat-card *ngFor="let dish of filteredVegDishes" class="dish-card" fxFlex="0 1 270px" fxFlex.xs="100%">
+          <img mat-card-image [src]="dish.image" [alt]="dish.name" />
+          <mat-card-content>
+            <h3>{{ dish.name }}</h3>
+            <p>{{ dish.calories }} &nbsp;&nbsp; {{ dish.protein }}</p>
+            <p class="price">₹{{ dish.price }}</p>
+            <div class="stars">★★★★★<span>{{ dish.reviews }}</span></div>
+          </mat-card-content>
+          <mat-card-actions class="card-btn" fxLayout="row" fxLayoutGap="8px" fxLayoutAlign="center center">
+            <!-- Order Now Button -->
+            <button *ngIf="!isAdmin" mat-stroked-button>Order Now</button>
+
+            <!-- Add to Cart Button (only for logged-in customers) -->
+            <button *ngIf="!isAdmin && isCustomer" mat-icon-button color="accent" (click)="addToCart(dish, cartPage)"> 
+              <!-- dish => for the selected food item , cartPage =>reference for ui-->
+              <mat-icon>shopping_cart</mat-icon>
+            </button>
+
+            <!-- Admin Controls -->
+            <ng-container *ngIf="isAdmin">
+              <div class="admin-btns">
+                <button mat-stroked-button (click)="editFood(dish)">Edit</button>
+                <button mat-icon-button (click)="deleteFood(dish)" aria-label="Delete Food">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </ng-container>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <!-- NON-VEG DISHES -->
+      <div *ngIf="selectedType === 'Non-Veg'" class="dishes-container" fxLayout="row" fxLayoutAlign="center start"
+        fxLayoutGap="20px" fxLayoutWrap>
+        <mat-card *ngFor="let dish of filteredNonVegDishes" class="dish-card" fxFlex="0 1 270px" fxFlex.xs="100%">
+          <img mat-card-image [src]="dish.image" [alt]="dish.name" />
+          <mat-card-content>
+            <h3>{{ dish.name }}</h3>
+            <p>{{ dish.calories }} &nbsp;&nbsp; {{ dish.protein }}</p>
+            <p class="price">₹{{ dish.price }}</p>
+            <div class="stars">★★★★★<span>{{ dish.reviews }}</span></div>
+          </mat-card-content>
+          <mat-card-actions class="card-btn" fxLayout="row" fxLayoutGap="8px" fxLayoutAlign="center center">
+            <!-- Order Now Button -->
+            <button *ngIf="!isAdmin" mat-stroked-button>Order Now</button>
+
+            <!-- Add to Cart Button (only for logged-in customers) -->
+            <button *ngIf="!isAdmin && isCustomer" mat-icon-button color="accent" (click)="addToCart(dish, cartPage)">
+              <mat-icon>shopping_cart</mat-icon>
+            </button>
+
+            <!-- Admin Controls -->
+            <ng-container *ngIf="isAdmin">
+              <div class="admin-btns">
+                <button mat-stroked-button (click)="editFood(dish)">Edit</button>
+                <button mat-icon-button (click)="deleteFood(dish)" aria-label="Delete Food">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </ng-container>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- PAGINATOR (Fixed) -->
+  <div fxFlex="none" fxLayout="row" fxLayoutAlign="center center" fxLayout.xs="row" fxLayout.sm="row"
+    class="menu-paginator">
+    <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="[1,5,10,15]"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </div> 
+  
+
+</div>
+
+
+<app-cart-page #cartPage></app-cart-page>

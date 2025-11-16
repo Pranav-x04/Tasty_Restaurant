@@ -1,0 +1,569 @@
+/* Toggle Buttons */
+mat-button-toggle-group {
+  margin: 20px auto 30px;
+  padding: 4px;
+  background: #f8f8f8;
+  border-radius: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+  border: none;
+}
+
+mat-button-toggle {
+  border-radius: 20px !important;
+  padding: 8px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+mat-button-toggle:hover {
+  background-color: rgba(255, 111, 0, 0.08);
+}
+
+mat-button-toggle.mat-button-toggle-checked {
+  background: linear-gradient(90deg, #ff7f24, #ff6f00);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.mat-button-toggle-group-appearance-standard
+  .mat-button-toggle-appearance-standard + .mat-button-toggle-appearance-standard {
+  border-left: none !important;
+}
+mat-button-toggle-group::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 50%;
+  border-radius: 3px;
+  transition: transform 0.3s ease;
+}
+
+mat-button-toggle-group.mat-button-toggle-appearance-standard
+  .mat-button-toggle-checked:nth-child(2) ~ ::after {
+  transform: translateX(100%);
+}
+
+mat-button-toggle mat-icon {
+  font-size: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+
+/* Dish Cards */
+.dishes-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 32px; /* evenly space between cards */
+  width: 100%;
+  margin-bottom: 12px; /* space between rows */
+}
+
+.dish-card 
+{
+  width: 270px;
+  padding: 20px 16px;
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background: #fff;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: slideFadeIn 0.8s ease-out;
+
+}
+.dish-card mat-card-content {
+  padding-bottom: 12px; /* ensures space above button */
+}
+
+.dish-card:hover 
+{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+.dish-card img {
+  max-width: 100%;
+  height: auto;
+  max-height: 160px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  margin: 0 auto 16px;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.dish-card:hover img {
+  transform: scale(1.03);
+}
+
+.dish-card h3 
+{
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.dish-card p 
+{
+  font-size: 14px;
+  color: #666;
+  margin: 4px 0;
+}
+
+.stars {
+  font-size: 14px;
+  margin: 10px 0 12px; /* adds extra bottom spacing */
+  color: #ff9800;
+}
+
+.stars span 
+{
+  color: #555;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.dish-card mat-card-actions 
+{
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff6f00 !important; 
+  margin: 6px 0;
+}
+.dish-card p.price {
+  border-top: 1px dashed #ddd;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+
+/* Card Buttons & Admin Buttons */
+.card-btn {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.card-btn button{
+  background-color: #ff6f00;
+  color: white;
+  border-radius: 25px;
+  padding: 8px 0;
+  width: 110px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* Shared hover for card and admin buttons */
+.card-btn button:hover,
+.admin-btns button:hover {
+  transform: scale(1.05);
+  background-color: #e65100;
+  transition: 0.3s ease;
+}
+.admin-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.admin-btns button {
+  background: linear-gradient(135deg, #ff7f24, #ff9b4f);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none;
+  font-weight: 500;
+  font-size: 14px;
+  border: none;
+}
+
+
+/* Filter Bar & Search */
+.fancy-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #fff7f0, #fff0e6);
+  padding: 16px 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(255, 111, 0, 0.12);
+  margin: 24px 0;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.category-tags {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.category-tag {
+  padding: 8px 16px;
+  background: #ffe5d0;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.3s ease;
+}
+
+.category-tag:hover {
+  background: #ffd6b2;
+}
+
+.category-tag.active {
+  background: linear-gradient(135deg, #ff7f24, #ff6f00);
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3);
+}
+
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.sort-select select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-weight: 500;
+  background: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.sort-select select:focus {
+  outline: none;
+  border-color: #ff6f00;
+}
+
+.custom-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 2px solid #ff9100;
+  border-radius: 50px;
+  padding: 6px 16px;
+  box-shadow: 0 4px 8px rgba(255, 111, 0, 0.1);
+  transition: border-color 0.3s ease;
+  max-width: 640px;
+  width: 100%;
+}
+
+.custom-search-bar mat-icon {
+  color: #ff6f00;
+}
+
+.custom-search-bar input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+  color: #333;
+}
+
+.custom-search-bar:focus-within {
+  border-color: #e65100;
+}
+
+.custom-search-bar:hover {
+  border-color: #ff6f00;
+  box-shadow: 0 6px 12px rgba(255, 111, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.filter-field {
+  min-width: 180px;
+  max-width: 220px;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding-left: 8px;
+}
+
+.filter-field input {
+  padding: 6px 4px;
+  font-size: 14px;
+}
+
+.filter-field mat-icon {
+  color: #888;
+  margin-right: 6px;
+}
+
+
+/* Add Food Button */
+.add-food-btn.upgraded {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  background: radial-gradient(circle at top left, #ff6f00, #ff9100, #ffb74d);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.add-food-btn.upgraded:hover {
+  transform: scale(1.08);
+  background: radial-gradient(circle at bottom right, #e65100, #ff6f00, #ffa726);
+}
+
+.add-food-btn {
+  width: 48px;
+  height: 48px;
+  min-width: unset;
+  color: white;
+  font-size: 20px;
+  background: #ff6f00;
+}
+
+/* Toggle Wrapper */
+.toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px; /* spacing between toggle and button */
+  margin-bottom: 20px;
+}
+.toggle-wrapper mat-button-toggle-group {
+  margin: 0; /* remove the default auto margin */
+}
+
+/* Menu Layout (Wrapper, Header, Body) */
+.menu-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  height: 100vh; /* Full viewport height */
+}
+
+.menu-header {
+  padding: 8px 24px;
+}
+
+.menu-body {
+  padding: 0 24px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch; /* only enough for paginator above footer */
+}
+
+.menu-body::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 10px;
+}
+
+
+/* Menu Paginator */
+.menu-paginator {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  padding: 12px 24px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 2000;
+}
+
+.menu-body .inner-padding {
+  padding-bottom: 80px; /* Give breathing space above paginator */
+}
+
+.paginator-inner {
+  padding: 8px 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+::ng-deep .mat-paginator,
+::ng-deep .mat-paginator-container,
+::ng-deep .mat-mdc-paginator,
+::ng-deep .mat-mdc-paginator-container {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Cart Panel */
+.menu-left {
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+.cart-panel {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 20px;
+}
+
+.cart-panel h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.empty-cart {
+  text-align: center;
+  color: #888;
+  padding: 20px 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-info p {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.cart-info span {
+  color: #555;
+  font-size: 14px;
+}
+
+.cart-actions button {
+  margin-left: 5px;
+}
+
+.cart-summary {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.summary-row.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.checkout-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+}
+
+.floating-cart-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+
+/* Responsive Queries */
+@media (max-width: 600px) {
+  /* Stack filter bar items vertically */
+  .fancy-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .category-tags {
+    justify-content: center;
+  }
+
+  .sort-select {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  /* Make dish cards take full width */
+  .dish-card {
+    width: 100% !important;
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .dish-card h3 {
+    font-size: 15px;
+  }
+
+  .dish-card p {
+    font-size: 12px;
+  }
+
+  /* Ensure paginator doesn’t overlap content */
+  .menu-body .inner-padding {
+    padding-bottom: 120px;
+  }
+
+  /* Adjust toggle + cart button */
+  .toggle-wrapper {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dishes-container {
+    gap: 16px;
+  }
+  .dish-card h3 {
+    font-size: 16px;
+  }
+  .dish-card p {
+    font-size: 13px;
+  }
+  .menu-body {
+    padding: 0 12px;
+  }
+  .custom-search-bar {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .menu-paginator {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,94 @@
+<h2 mat-dialog-title class="dialog-title">{{ data.title}}</h2>
+
+<div mat-dialog-content class="dialog-content">
+  <form [formGroup]="foodForm" class="food-form">
+    <!-- Left Column: Image URL + Preview -->
+    <div class="image-section">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Dish Image URL</mat-label>
+        <input matInput formControlName="image" placeholder="Paste image URL"
+          (input)="previewImage = foodForm.get('image')?.value" />
+        <mat-error *ngIf="foodForm.get('image')?.hasError('required') && foodForm.get('image')?.touched">
+          Image URL is required
+        </mat-error>
+      </mat-form-field>
+      <div class="image-preview">
+        <img [src]="previewImage || 'assets/no-image.png'" alt="Preview" />
+      </div>
+    </div>
+
+    <!-- Right Column: Fields -->
+    <div class="fields-section">
+      <mat-form-field appearance="outline">
+        <mat-label>Dish Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g., Veg Biryani" />
+        <mat-error *ngIf="foodForm.get('name')?.hasError('required') && foodForm.get('name')?.touched">
+          Dish name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Calories</mat-label>
+        <input matInput formControlName="calories" placeholder="e.g., 250 Cal" />
+        <mat-error *ngIf="foodForm.get('calories')?.hasError('required') && foodForm.get('calories')?.touched">
+          Calories are required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Protein</mat-label>
+        <input matInput formControlName="protein" placeholder="e.g., 12g Protein" />
+        <mat-error *ngIf="foodForm.get('protein')?.hasError('required') && foodForm.get('protein')?.touched">
+          Protein value is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price" placeholder="Enter price" />
+        <mat-error *ngIf="foodForm.get('price')?.hasError('required') && foodForm.get('price')?.touched">
+          Price is required
+        </mat-error>
+        <mat-error *ngIf="foodForm.get('price')?.hasError('min') && foodForm.get('price')?.touched">
+          Price must be at least 1
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Reviews</mat-label>
+        <input matInput formControlName="reviews" placeholder="e.g., 1.9k Reviews" />
+        <mat-error *ngIf="foodForm.get('reviews')?.hasError('required') && foodForm.get('reviews')?.touched">
+          Reviews are required
+        </mat-error>
+      </mat-form-field>
+
+      <div class="type-section">
+        <span class="radio-label">Type</span>
+        <mat-radio-group formControlName="type" class="radio-group">
+          <mat-radio-button value="Veg">Veg</mat-radio-button>
+          <mat-radio-button value="Non-Veg">Non-Veg</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" placeholder="Select category">
+          <mat-option value="Starters">Starters</mat-option>
+          <mat-option value="Main Course">Main Course</mat-option>
+          <mat-option value="Desserts">Desserts</mat-option>
+        </mat-select>
+        <mat-error *ngIf="foodForm.get('category')?.hasError('required') && foodForm.get('category')?.touched">
+          Category is required
+        </mat-error>
+      </mat-form-field>
+
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-stroked-button mat-dialog-close color="warn">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onAdd()">
+    {{data.button}}
+  </button>
+</div>

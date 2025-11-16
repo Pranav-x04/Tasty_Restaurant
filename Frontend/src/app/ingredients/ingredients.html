@@ -1,0 +1,29 @@
+
+<div *ngIf="sectionData" class="container" fxLayout.xs="column" fxLayout.sm="column" fxLayout.md="row" fxLayoutAlign="space-between center" fxLayoutAlign.sm="center center" fxLayoutAlign.xs="center center" fxLayoutGap="16px">
+  <div fxFlex="50" fxFlex.xs="100" class="ingredients-text">
+    <h2 class="ingredients-heading">{{ sectionData.title }}</h2>
+    <p class="ingredients-description">{{ sectionData.description }}</p>
+
+    <ul class="ingredients-list">
+      <li *ngFor="let item of sectionData.list">
+        <span class="check-icon">✔</span> {{ item }}
+      </li>
+    </ul>
+  </div>
+
+  <div fxFlex="40" fxFlex.xs="100" class="ingredients-images">
+    <div class="image-grid">
+      <img *ngFor="let image of sectionData.images" [src]="image" alt="Ingredient Image" class="img-vertical"/>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!sectionData" class="no-section"style="text-align: center; padding: 4rem 1rem">
+  <h3 class="no-data-heading">No Section Loaded</h3>
+  <p class="no-data-message">
+    Please return to the About page and click “Read More” on a card to view its
+    section. </p>
+  <a routerLink="/about">
+    <button class="card-button">← Back to About</button>
+  </a>
+</div>

@@ -1,0 +1,239 @@
+/* Main Container */
+.payment-container {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* ✅ Centers vertically */
+  align-items: center;
+  padding: 30px 20px;      /* ✅ Adds breathing space */
+  gap: 22px;               /* ✅ Proper spacing between elements */
+  min-height: 60vh;        /* ✅ Centers better on tall screens */
+  position: relative;
+}
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Animated Checkmark */
+.checkmark-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px; /* ✅ Give more breathing space */
+}
+
+.checkmark {
+  width: 80px;
+  height: 80px;
+  stroke-width: 2;
+  stroke: #00c853;
+  fill: none;
+  stroke-miterlimit: 10;
+  animation: scale-up 0.4s ease-in-out forwards;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke: #00c853;
+  fill: none;
+  animation: circle-animate 0.6s ease forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: check-animate 0.3s ease forwards 0.6s;
+}
+/* Failure Icon */
+.crossmark-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.crossmark {
+  width: 80px;
+  height: 80px;
+  stroke-width: 2;
+  stroke: #e53935; /* 🔴 Red color */
+  fill: none;
+  stroke-miterlimit: 10;
+  animation: scale-up 0.4s ease-in-out forwards;
+}
+
+.crossmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke: #e53935;
+  animation: circle-animate 0.6s ease forwards;
+}
+
+.crossmark-check {
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: cross-animate 0.3s ease forwards 0.6s;
+}
+
+/* Animations */
+@keyframes cross-animate {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Checkmark Animations */
+@keyframes circle-animate {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-animate {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale-up {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Title */
+.payment-container h2 {
+  font-size: 2rem;
+  margin: 10px 0 5px 0; /* ✅ Better vertical balance */
+}
+
+/* Message */
+.payment-container .message {
+  font-size: 1.1rem;
+  color: #222;
+}
+
+/* Order ID Badge */
+.payment-container .order-id {
+  display: inline-block;
+  padding: 8px 18px;
+  background: rgba(0, 255, 127, 0.15);
+  border-radius: 8px;
+  font-weight: 600;
+  color: #10b981;
+  font-size: 1rem;
+  box-shadow: 0 0 10px rgba(0, 255, 127, 0.25);
+}
+
+/* Button */
+.ok-button {
+  margin-top: 20px;
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #00ff7f, #00bfff);
+  background-size: 300% 300%;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(0, 255, 127, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+.ok-button:hover {
+  background-position: right center;
+  box-shadow: 0 0 35px rgba(0, 255, 127, 0.5);
+  transform: scale(1.05);
+}
+
+::ng-deep .mat-dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+/* Prevent Unwanted Scrollbars */
+::ng-deep .mat-mdc-dialog-surface {
+  overflow: hidden !important;   /* ✅ Hide extra scroll */
+  max-height: unset !important;  /* ✅ Allow natural height */
+}
+
+/* Make the dialog container smooth */
+::ng-deep .mat-mdc-dialog-container {
+  padding: 0 !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+  border-radius: 20px;
+}
+
+/* Success / Failure Messages */
+.payment-container .success-message {
+  color: #10b981;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.payment-container .failure-message {
+  color: #e53935;
+  font-size: 1.2rem;
+  font-weight: 600;
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Order ID Styling */
+.payment-container .success-order {
+  background: rgba(0, 255, 127, 0.15);
+  color: #10b981;
+  box-shadow: 0 0 10px rgba(0, 255, 127, 0.25);
+}
+
+.payment-container .failure-order {
+  background: rgba(255, 82, 82, 0.15);
+  color: #e53935;
+  box-shadow: 0 0 10px rgba(255, 82, 82, 0.25);
+}
+
+/* Buttons */
+.ok-button.success-btn {
+  background: linear-gradient(135deg, #00ff7f, #00bfff);
+  box-shadow: 0 0 25px rgba(0, 255, 127, 0.3);
+}
+
+.ok-button.success-btn:hover {
+  box-shadow: 0 0 35px rgba(0, 255, 127, 0.5);
+}
+
+.ok-button.failure-btn {
+  background: linear-gradient(135deg, #ff5252, #ff1744);
+  box-shadow: 0 0 25px rgba(255, 82, 82, 0.3);
+}
+
+.ok-button.failure-btn:hover {
+  box-shadow: 0 0 35px rgba(255, 82, 82, 0.5);
+}
+
+/* Failure Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+}

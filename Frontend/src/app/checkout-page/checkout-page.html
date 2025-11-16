@@ -1,0 +1,121 @@
+<div class="checkout-container" fxLayout="row" fxLayoutGap="20px" fxLayout.lt-md="column">
+
+  <!-- LEFT: CART SUMMARY -->
+  <div class="cart-summary" fxFlex="50" fxFlex.lt-md="100">
+    <h2>Review Your Order</h2>
+
+    <div *ngIf="cartItems.length; else emptyCart">
+      <div class="cart-items-container">
+        <div class="cart-item" *ngFor="let item of cartItems" fxLayout="row" fxLayoutAlign="space-between center">
+          <!-- LEFT SIDE: ITEM NAME + ACTIONS -->
+          <div class="item-left" fxLayout="column" fxLayoutGap="6px" fxLayoutAlign="start start">
+            <!-- Dish Name -->
+            <h4 class="item-name">{{ item.name }}</h4>
+          </div>
+
+
+          <!-- RIGHT SIDE: PRICE × QUANTITY -->
+          <div class="item-price">
+            <p>₹{{ item.price }} × {{ item.quantity }}</p>
+            <div class="item-actions" fxLayout="row" fxLayoutGap="8px">
+              <button mat-mini-fab color="primary" class="custom-hover" (click)="increment(item)">+</button>
+              <button mat-mini-fab color="warn" class="custom-hover" (click)="decrement(item)">-</button>
+              <button mat-mini-fab color="accent" class="custom-hover" (click)="remove(item)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-total" fxLayout="row" fxLayoutAlign="space-between center">
+        <h3>Total:</h3>
+        <h3>₹{{ total }}</h3>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <p class="empty-msg">Your cart is empty. <a routerLink="/menu">Go to Menu</a></p>
+    </ng-template>
+  </div>
+
+  <!-- RIGHT: DELIVERY & PAYMENT -->
+  <div class="checkout-details" fxFlex="50" fxFlex.lt-md="100">
+    <h2>Delivery & Payment</h2>
+
+    <form [formGroup]="checkoutForm" class="checkout-form">
+      <!-- DELIVERY ADDRESS -->
+      <div class="form-section">
+        <h3>Delivery Address</h3>
+
+        <div *ngIf="userAddress; else noAddress" class="saved-address">
+          <p>
+            <b>{{ userAddress.fname }} {{ userAddress.lname }}<br />
+              {{ userAddress.streetAddress }} {{ userAddress.landmark }}<br />
+              {{ userAddress.city }} - {{ userAddress.pincode }}<br />
+              📞 {{userAddress.country_code}} {{ userAddress.mobile }}<br>
+              {{userAddress.email}}</b>
+          </p>
+        </div>
+      </div>
+
+      <ng-template #noAddress>
+        <p class="no-address-msg">
+          ⚠️ No default address found.
+          <a routerLink="/profile">Add an address</a> before placing an order.
+        </p>
+      </ng-template>
+
+      <!-- COUPON SECTION -->
+      
+<div class="form-section coupon-section" *ngIf="cartItems && cartItems.length > 0">
+  <h3>Apply Coupon</h3>
+
+  <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="start center" class="coupon-input-group">
+    <mat-form-field appearance="fill" fxFlex
+      [ngClass]="{'shake': couponValid === false && couponMessage, 'pulse': couponValid}">
+      <mat-label>Coupon Code</mat-label>
+      <input matInput formControlName="couponCode" placeholder="Enter coupon code" />
+      <button mat-icon-button matSuffix *ngIf="checkoutForm.get('couponCode')?.value" (click)="checkoutForm.get('couponCode')?.reset(); discountedTotal=null; couponMessage=null; couponValid=false; ">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <button mat-flat-button color="accent" class="apply-btn"
+      [disabled]="!checkoutForm.get('couponCode')?.value"
+      (click)="applyCoupon()">
+      Apply
+    </button>
+  </div>
+
+  <div *ngIf="couponMessage" class="coupon-msg" [ngClass]="couponValid ? 'success-msg' : 'error-msg'">
+    <mat-icon>{{ couponValid ? 'check_circle' : 'error' }}</mat-icon>
+    <span>{{ couponMessage }}</span>
+  </div>
+</div>
+
+      <!-- PAYMENT SECTION -->
+      <div class="form-section payment-section">
+        <h3>Payment Method</h3>
+        <mat-radio-group formControlName="payment" class="radio-group">
+          <mat-radio-button color="accent" value="cod">Cash on Delivery</mat-radio-button>
+          <!-- 0 -->
+          <mat-radio-button color="accent" value="onlinePayment">Online Payment</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="place-order-btn">
+        <h3 *ngIf="discountedTotal !== null" class="price-animated">
+          Total: <s class="old-price">₹{{ total }}</s>
+          <span class="new-price animate-bounce">₹{{ discountedTotal }}</span>
+        </h3>
+
+        <h3 *ngIf="discountedTotal === null" class="price-normal">
+          Total: ₹{{ total }}
+        </h3>
+
+        <button mat-raised-button color="primary" (click)="placeOrder()">Place Order</button>
+      </div>
+    </form>
+  </div>
+</div>

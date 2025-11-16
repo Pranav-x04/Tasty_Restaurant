@@ -1,0 +1,101 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="bookingForm"  (ngSubmit)="submitBooking()"  fxLayout="column"  fxLayoutGap="16px">
+    
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput placeholder="Enter your name" formControlName="name" />
+      <mat-error *ngIf="bookingForm.get('name')?.touched && bookingForm.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+      <mat-error *ngIf="bookingForm.get('name')?.touched && bookingForm.get('name')?.hasError('minlength')">
+           Name must be at least 3 characters long
+      </mat-error>
+      <mat-error *ngIf="bookingForm.get('name')?.touched && bookingForm.get('name')?.hasError('pattern')">
+           Name must contain only alphabets and spaces
+      </mat-error>
+    </mat-form-field>
+
+    <div>
+      <div fxLayout="row" fxLayoutGap="16px" fxFlexFill>
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput type="email" placeholder="Enter your email" formControlName="email"/>
+          <mat-error *ngIf="bookingForm.get('email')?.touched && bookingForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="bookingForm.get('email')?.touched && (bookingForm.get('email')?.hasError('email') || bookingForm.get('email')?.hasError('pattern'))">
+            Enter a valid email
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Phone Number</mat-label>
+          <input matInput type="tel" placeholder="Enter your phone number" formControlName="mobile"/>
+          <mat-error *ngIf="bookingForm.get('mobile')?.hasError('required')">
+            Phone Number is required
+          </mat-error>
+          <mat-error *ngIf="bookingForm.get('mobile')?.touched && bookingForm.get('mobile')?.hasError('minlength')">
+            Minimum 8 digits required
+          </mat-error>
+          <mat-error *ngIf="bookingForm.get('mobile')?.touched && bookingForm.get('mobile')?.hasError('maxlength')">
+            Maximum 12 digits allowed
+          </mat-error>
+          <mat-error *ngIf="bookingForm.get('mobile')?.touched && bookingForm.get('mobile')?.hasError('pattern')">
+            Only numbers are allowed
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-form-field>
+      <mat-label>No. of Members</mat-label>
+      <mat-select formControlName="members">
+        <mat-option value="1">1</mat-option>
+        <mat-option value="2">2</mat-option>
+        <mat-option value="3">3</mat-option>
+        <mat-option value="4">4</mat-option>
+        <mat-option value="5">5</mat-option>
+        <mat-option value="6">6</mat-option>
+        <mat-option value="7">7</mat-option>
+        <mat-option value="8">8</mat-option>
+        <mat-option value="9">9</mat-option>
+        <mat-option value="10">10</mat-option>
+        <mat-option value="11">11</mat-option>
+        <mat-option value="12">12</mat-option>
+        <mat-option value="13">13</mat-option>
+        <mat-option value="14">14</mat-option>
+        <mat-option value="15">15</mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="bookingForm.get('members')?.touched && bookingForm.get('members')?.hasError('required')"
+      >
+        Select No. of Members
+      </mat-error>
+    </mat-form-field>
+    <div class="time" fxLayout="row" fxLayoutGap="12px">
+      <mat-form-field fxFlex>
+        <mat-label>Booking Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          placeholder="Choose a date"
+          formControlName="bookingDate" [min]="minDate"/>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="bookingForm.get('bookingDate')?.touched && bookingForm.get('bookingDate')?.hasError('required')">
+          Select Date
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-dialog-actions>
+      <button mat-button  (click)="closeDialog()" cdkFocusInitial style="border: 2px solid ;">Cancel</button>
+     <button mat-button color="primary" type="submit">
+        {{ data?.reservationId ? 'Update' : 'Reserve' }}
+     </button>
+    </mat-dialog-actions>
+
+  </form>
+</mat-dialog-content>
